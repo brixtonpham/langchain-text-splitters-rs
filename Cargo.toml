@@ -1,0 +1,29 @@
+[package]
+name = "langchain-text-splitters-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+description = "Fast, GIL-released Rust drop-in replacement for langchain-text-splitters backed by Rayon and PyO3 (abi3-py39)"
+readme = "README.md"
+repository = "https://github.com/brixtonpham/langchain-text-splitters-rs"
+keywords = ["langchain", "rag", "text-splitter", "chunking", "pyo3"]
+
+[lib]
+name = "langchain_text_splitters_rs"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+python = ["dep:pyo3"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["abi3-py39", "extension-module"], optional = true }
+rayon = "1.10"
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"
